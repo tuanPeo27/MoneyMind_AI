@@ -1,5 +1,5 @@
-# Render Blueprint: the backend only. Frontend is on Vercel, database on Azure SQL, AI service on Google Cloud Run.
-# See deploy/CLOUD.md. Secrets marked sync:false are entered in the Render dashboard, never committed.
+# Render Blueprint: backend and AI service. Frontend is on Vercel, database on Azure SQL.
+# See deploy/CLOUD.md (the Cloud Run section is optional: the AI service can run here). Secrets marked sync:false are entered in the Render dashboard, never committed.
 services:
   - type: web
     name: moneymind-backend
@@ -48,3 +48,25 @@ services:
         sync: false
       - key: Smtp__FromName
         value: MoneyMind
+  # FastAPI service that calls Gemini. Only the backend should call it, always with the X-Service-Key header.
+  - type: web
+    name: moneymind-ai
+    runtime: docker
+    plan: free
+    branch: deploy
+    dockerContext: ./ai-service
+    dockerfilePath: ./ai-service/Dockerfile
+    autoDeployTrigger: commit
+    envVars:
+      - key: PORT
+        value: "8001"
+      - key: HOST
+        value: 0.0.0.0
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SERVICE_KEY
+        sync: false
+      - key: GEMINI_MODEL_RESPOND
+        value: gemini-2.5-flash
+      - key: GEMINI_FALLBACK_MODELS
+        value: gemini-3.5-flash-lite,gemini-3.1-flash-lite
