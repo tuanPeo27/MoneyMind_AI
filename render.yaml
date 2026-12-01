@@ -1,0 +1,50 @@
+# Render Blueprint: the backend only. Frontend is on Vercel, database on Azure SQL, AI service on Google Cloud Run.
+# See deploy/CLOUD.md. Secrets marked sync:false are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: moneymind-backend
+    runtime: docker
+    plan: free
+    branch: deploy
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    autoDeployTrigger: commit
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__DefaultConnection
+        sync: false
+      - key: Jwt__Key
+        sync: false
+      - key: Encryption__MasterKey
+        sync: false
+      - key: AIService__BaseUrl
+        sync: false
+      - key: AIService__ServiceKey
+        sync: false
+      - key: Cors__AllowedOrigins__0
+        sync: false
+      - key: Seed__AdminEmail
+        sync: false
+      - key: Seed__AdminPassword
+        sync: false
+      - key: Seed__AdminFullName
+        value: Administrator
+      - key: Google__ClientId
+        sync: false
+      - key: Smtp__Host
+        sync: false
+      - key: Smtp__Port
+        value: "587"
+      - key: Smtp__EnableSsl
+        value: "true"
+      - key: Smtp__Username
+        sync: false
+      - key: Smtp__Password
+        sync: false
+      - key: Smtp__FromAddress
+        sync: false
+      - key: Smtp__FromName
+        value: MoneyMind

@@ -188,10 +188,18 @@ builder.Services.AddHttpClient<IAIServiceClient, AIServiceClient>((provider, cli
     client.DefaultRequestHeaders.Add("X-Service-Key", options.ServiceKey);
 });
 
+// Behind a reverse proxy (Render, nginx): trust X-Forwarded-* so scheme and client IP are correct.
+builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor | Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto;
+    options.KnownIPNetworks.Clear();
+    options.KnownProxies.Clear();
+});
 var app = builder.Build();
 
 await DbSeeder.SeedAsync(app.Services);
 
+app.UseForwardedHeaders();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 if (app.Environment.IsDevelopment())
