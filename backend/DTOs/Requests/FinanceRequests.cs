@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using backend.Helpers;
 using backend.Models;
 
 namespace backend.DTOs.Requests;
@@ -10,14 +11,18 @@ public sealed record CreateAccountRequest(
     AccountType AccountType,
     decimal InitialBalance,
     [StringLength(3, MinimumLength = 3)]
-    string Currency = "VND");
+    string Currency = "VND",
+    [ValidAccountNumber]
+    string? AccountNumber = null);
 
 public sealed record UpdateAccountRequest(
     [Required]
     [StringLength(100)]
     string Name,
     AccountType AccountType,
-    bool IsArchived);
+    bool IsArchived,
+    [ValidAccountNumber]
+    string? AccountNumber = null);
 
 public sealed record UpsertCategoryRequest(
     [Required]

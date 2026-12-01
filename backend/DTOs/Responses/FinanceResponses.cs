@@ -12,7 +12,8 @@ public sealed record AccountResponse(
     bool IsArchived,
     DateTime CreatedAt,
     /// <summary>Total moved from this account into savings goals (already subtracted from Balance).</summary>
-    decimal Contributed = 0m);
+    decimal Contributed = 0m,
+    string? AccountNumber = null);
 
 public sealed record CategoryResponse(
     Guid Id,

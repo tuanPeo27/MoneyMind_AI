@@ -8,6 +8,8 @@ public sealed class Account
     public AccountType AccountType { get; set; }
     public decimal InitialBalance { get; set; }
     public string Currency { get; set; } = "VND";
+    /// <summary>Bank account number or e-wallet phone/ID. Null for cash.</summary>
+    public string? AccountNumber { get; set; }
     public bool IsArchived { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }

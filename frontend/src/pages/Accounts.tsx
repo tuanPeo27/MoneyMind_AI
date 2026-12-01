@@ -46,7 +46,7 @@ export default function AccountsPage({ accounts, archived, hidden, setHidden, on
   hidden: boolean; setHidden: (value: boolean) => void;
   /** Each returns true on success; errors are shown by the caller. */
   onCreate: (input: AccountInput) => Promise<boolean>;
-  onUpdate: (id: string, input: Pick<AccountInput, 'name' | 'type'>) => Promise<boolean>;
+  onUpdate: (id: string, input: Pick<AccountInput, 'name' | 'type' | 'accountNumber'>) => Promise<boolean>;
   onDelete: (account: WalletAccount) => Promise<boolean>;
   onRestore: (account: WalletAccount) => Promise<boolean>;
 }) {
@@ -94,7 +94,7 @@ export default function AccountsPage({ accounts, archived, hidden, setHidden, on
             <p className={`shrink-0 font-semibold tabular-nums ${!hidden && a.balance < 0 ? 'text-negative' : ''}`}>{show(a.balance)}</p>
           </div>
           <div className="mt-2 flex items-center justify-between gap-2 pl-[52px]">
-            <p className="min-w-0 truncate text-xs text-muted">{t(accountTypes[a.type]?.label ?? a.type)} · {t('{count} transactions', { count: a.transactions })}</p>
+            <p className="min-w-0 truncate text-xs text-muted">{t(accountTypes[a.type]?.label ?? a.type)}{a.accountNumber && ` · ${hidden ? HIDDEN_AMOUNT : a.accountNumber}`} · {t('{count} transactions', { count: a.transactions })}</p>
             <div className="flex shrink-0 opacity-100 transition-opacity sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
               <IconButton icon={Pencil} label={t('Edit {name}', { name: a.name })} onClick={() => setDialog({ kind: 'edit', account: a })} />
               <IconButton icon={Trash2} label={t('Delete {name}', { name: a.name })} onClick={() => setDialog({ kind: 'delete', account: a })} />
@@ -134,6 +134,7 @@ function AccountForm({ account, existing, busy, onClose, onSave }: {
 }) {
   const { t } = useLanguage();
   const [error, setError] = useState('');
+  const [type, setType] = useState<AccountType>(account?.type ?? 'Bank');
   return <Modal title={t(account ? 'Edit account' : 'Add account')} onClose={() => !busy && onClose()}>
     <form className="space-y-5" onSubmit={e => {
       e.preventDefault();
@@ -141,11 +142,14 @@ function AccountForm({ account, existing, busy, onClose, onSave }: {
       const name = String(data.get('name')).trim();
       if (!name) { setError(t('Enter an account name.')); return; }
       if (existing.some(a => a.id !== account?.id && a.name.toLocaleLowerCase() === name.toLocaleLowerCase())) { setError(t('An account with this name already exists.')); return; }
-      onSave({ name, type: String(data.get('type')) as AccountType, initialBalance: Number(data.get('initialBalance') || 0) });
+      const accountNumber = type === 'Cash' ? '' : String(data.get('accountNumber') ?? '').replace(/[\s.-]/g, '');
+      if (accountNumber && !/^[0-9A-Za-z]{6,30}$/.test(accountNumber)) { setError(t('Account number must be 6-30 letters or digits.')); return; }
+      onSave({ name, type, initialBalance: Number(data.get('initialBalance') || 0), accountNumber });
     }}>
       <Field label={t('Account name')}><input name="name" required maxLength={100} autoFocus defaultValue={account?.name} placeholder={t('e.g. Vietcombank, MoMo')} className={fieldClass} /></Field>
-      <Field label={t('Type')}><FormSelect name="type" label={t('Type')} defaultValue={account?.type ?? 'Bank'}
+      <Field label={t('Type')}><FormSelect name="type" label={t('Type')} defaultValue={account?.type ?? 'Bank'} onChange={value => setType(value as AccountType)}
         options={(Object.keys(accountTypes) as AccountType[]).map(type => ({ value: type, label: t(accountTypes[type].label), icon: <AccountIcon type={type} small /> }))} /></Field>
+      {type !== 'Cash' && <Field label={t('Account number')}><input name="accountNumber" inputMode="text" autoComplete="off" maxLength={40} defaultValue={account?.accountNumber} placeholder={t('Optional')} className={fieldClass} /></Field>}
       {account
         ? <p className="rounded-xl bg-line/40 px-4 py-3 text-xs leading-5 text-muted">{t('Starting balance: {amount}. It cannot be changed after the account is created; add a transaction to adjust the balance.', { amount: money(account.initialBalance) })}</p>
         : <Field label={t('Starting balance')}><AmountInput name="initialBalance" minVnd={0} defaultValue={0} /></Field>}

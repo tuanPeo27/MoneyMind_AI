@@ -7,7 +7,7 @@ import { money } from '../data';
 import type { WalletAccount } from '../hooks/useWorkspaceData';
 
 const wallet = (overrides: Partial<WalletAccount> = {}): WalletAccount => ({
-  id: 'a1', name: 'MoMo', type: 'EWallet', initialBalance: 0, balance: 500_000, isArchived: false, createdAt: '2025-01-01', transactions: 3, ...overrides,
+  id: 'a1', name: 'MoMo', type: 'EWallet', initialBalance: 0, balance: 500_000, isArchived: false, createdAt: '2025-01-01', transactions: 3, accountNumber: '', ...overrides,
 });
 
 type Props = React.ComponentProps<typeof AccountsPage>;
@@ -21,6 +21,17 @@ function setup(props: Partial<Props> = {}) {
   return { ...handlers, user: setupUser(), ...view };
 }
 const dialog = () => screen.getByRole('dialog');
+
+describe('AccountsPage account number', () => {
+  it('shows the number on the card and masks it while amounts are hidden', () => {
+    const accounts = [wallet({ accountNumber: '0901234567' })];
+    const { unmount } = setup({ accounts });
+    expect(screen.getByText(/0901234567/)).toBeInTheDocument();
+    unmount();
+    setup({ accounts, hidden: true });
+    expect(screen.queryByText(/0901234567/)).not.toBeInTheDocument();
+  });
+});
 
 describe('AccountsPage summary', () => {
   it('shows the total across active accounts', () => {
@@ -105,7 +116,35 @@ describe('AccountsPage creating', () => {
     await user.type(last(within(dialog()).getAllByRole('textbox')), '1500000');
     await user.click(submit());
     await waitFor(() => expect(onCreate).toHaveBeenCalledTimes(1));
-    expect(onCreate).toHaveBeenCalledWith({ name: 'Techcombank', type: 'Bank', initialBalance: 1_500_000 });
+    expect(onCreate).toHaveBeenCalledWith({ name: 'Techcombank', type: 'Bank', initialBalance: 1_500_000, accountNumber: '' });
+  });
+
+  it('sends the account number without spaces and dashes', async () => {
+    const { onCreate, user } = setup();
+    await open(user);
+    await user.type(nameField(), 'Techcombank');
+    await user.type(within(dialog()).getByRole('textbox', { name: /Số tài khoản|Account number/ }), '1903 4567-89');
+    await user.click(submit());
+    await waitFor(() => expect(onCreate).toHaveBeenCalledTimes(1));
+    expect(onCreate.mock.calls[0][0]).toMatchObject({ type: 'Bank', accountNumber: '1903456789' });
+  });
+
+  it('rejects an account number that is too short', async () => {
+    const { onCreate, user } = setup();
+    await open(user);
+    await user.type(nameField(), 'Techcombank');
+    await user.type(within(dialog()).getByRole('textbox', { name: /Số tài khoản|Account number/ }), '123');
+    await user.click(submit());
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(onCreate).not.toHaveBeenCalled();
+  });
+
+  it('hides the account number field for cash', async () => {
+    const { user } = setup();
+    await open(user);
+    await user.click(within(dialog()).getByRole('combobox', { name: /Loại|Type/ }));
+    await user.click(screen.getByRole('option', { name: /Tiền mặt|Cash/ }));
+    expect(within(dialog()).queryByRole('textbox', { name: /Số tài khoản|Account number/ })).not.toBeInTheDocument();
   });
 
   it('lets the user pick another type', async () => {
@@ -199,7 +238,18 @@ describe('AccountsPage editing', () => {
     await user.clear(input);
     await user.type(input, 'MoMo Pay');
     await user.click(within(dialog()).getByRole('button', { name: /Lưu thay đổi|Save changes/ }));
-    await waitFor(() => expect(onUpdate).toHaveBeenCalledWith('a1', { name: 'MoMo Pay', type: 'EWallet', initialBalance: 0 }));
+    await waitFor(() => expect(onUpdate).toHaveBeenCalledWith('a1', { name: 'MoMo Pay', type: 'EWallet', initialBalance: 0, accountNumber: '' }));
+  });
+
+  it('prefills and updates the account number', async () => {
+    const { onUpdate, user } = setup({ accounts: [wallet({ accountNumber: '0901234567' })] });
+    await openEdit(user);
+    const input = within(dialog()).getByRole('textbox', { name: /Số tài khoản|Account number/ });
+    expect(input).toHaveValue('0901234567');
+    await user.clear(input);
+    await user.type(input, '0987654321');
+    await user.click(within(dialog()).getByRole('button', { name: /Lưu thay đổi|Save changes/ }));
+    await waitFor(() => expect(onUpdate).toHaveBeenCalledWith('a1', expect.objectContaining({ accountNumber: '0987654321' })));
   });
 
   it('allows keeping the own name', async () => {
