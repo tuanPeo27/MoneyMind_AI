@@ -47,7 +47,8 @@ public sealed class AccountService(AppDbContext db) : IAccountService
             Name = name,
             AccountType = request.AccountType,
             InitialBalance = request.InitialBalance,
-            Currency = request.Currency.Trim().ToUpperInvariant()
+            Currency = request.Currency.Trim().ToUpperInvariant(),
+            AccountNumber = ResolveAccountNumber(request.AccountType, request.AccountNumber)
         };
         db.Accounts.Add(account);
         await db.SaveChangesAsync(cancellationToken);
@@ -65,6 +66,7 @@ public sealed class AccountService(AppDbContext db) : IAccountService
 
         account.Name = name;
         account.AccountType = request.AccountType;
+        account.AccountNumber = ResolveAccountNumber(request.AccountType, request.AccountNumber);
         account.IsArchived = request.IsArchived;
         await db.SaveChangesAsync(cancellationToken);
 
@@ -87,6 +89,14 @@ public sealed class AccountService(AppDbContext db) : IAccountService
         await db.SaveChangesAsync(cancellationToken);
     }
 
+    /// <summary>Cash has no number. Called directly (not only via model binding), so it validates again.</summary>
+    private static string? ResolveAccountNumber(AccountType type, string? value)
+    {
+        if (type == AccountType.Cash) return null;
+        if (!AccountNumberRules.IsValid(value))
+            throw new BadRequestException("Số tài khoản không hợp lệ. Chỉ gồm chữ và số, từ 6 đến 30 ký tự.");
+        return AccountNumberRules.Normalize(value);
+    }
     private async Task EnsureUniqueNameAsync(Guid userId, string name, Guid? excludeId, CancellationToken ct)
     {
         var exists = await db.Accounts.AnyAsync(
@@ -127,5 +137,5 @@ public sealed class AccountService(AppDbContext db) : IAccountService
 
     private static AccountResponse Map(Account a, decimal net, decimal contributed) =>
         new(a.Id, a.Name, a.AccountType, a.InitialBalance, a.InitialBalance + net - contributed, a.Currency, a.IsArchived,
-            a.CreatedAt, contributed);
+            a.CreatedAt, contributed, a.AccountNumber);
 }

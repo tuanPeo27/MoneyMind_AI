@@ -29,6 +29,8 @@ export type AccountResponse = {
   currency: string; isArchived: boolean; createdAt: string;
   /** Moved from this account into savings funds; already subtracted from `balance`. */
   contributed?: number;
+  /** Bank account number or e-wallet number; null for cash. */
+  accountNumber?: string | null;
 };
 export type CategoryResponse = {
   id: string; name: string; type: CategoryType; icon?: string | null; color?: string | null;
@@ -82,8 +84,8 @@ export type UpsertTransactionRequest = {
   description?: string | null; transactionDate: string; source?: TransactionSource;
 };
 export type UpsertCategoryRequest = { name: string; type: CategoryType; icon?: string | null; color?: string | null; isActive?: boolean };
-export type CreateAccountRequest = { name: string; accountType: AccountType; initialBalance: number; currency?: string };
-export type UpdateAccountRequest = { name: string; accountType: AccountType; isArchived: boolean };
+export type CreateAccountRequest = { name: string; accountType: AccountType; initialBalance: number; currency?: string; accountNumber?: string | null };
+export type UpdateAccountRequest = { name: string; accountType: AccountType; isArchived: boolean; accountNumber?: string | null };
 export type UpsertBudgetRequest = { categoryId: string; amount: number; startDate: string; endDate: string; alertThreshold?: number };
 export type UpsertGoalRequest = { name: string; targetAmount: number; deadline?: string | null; reminderDay?: number | null };
 /** The backend clears the avatar when `avatarUrl` is empty, so always send the current one. */

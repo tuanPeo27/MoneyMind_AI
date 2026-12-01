@@ -1,3 +1,4 @@
+using backend.Helpers;
 using backend.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -61,6 +62,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
             entity.Property(account => account.AccountType).HasConversion<byte>();
             entity.Property(account => account.InitialBalance).HasColumnType("decimal(19,4)");
             entity.Property(account => account.Currency).HasColumnType("char(3)").HasMaxLength(3).IsRequired();
+            entity.Property(account => account.AccountNumber).HasMaxLength(AccountNumberRules.MaxLength);
             entity.HasOne<ApplicationUser>().WithMany().HasForeignKey(account => account.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
         });

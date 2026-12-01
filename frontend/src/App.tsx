@@ -339,7 +339,7 @@ function Workspace() {
             const archives = a.transactions > 0;
             return attempt(() => data.removeAccount(a.id), archives ? 'Account archived. Its transactions are kept.' : 'Account deleted.');
           }}
-          onRestore={a => attempt(() => data.updateAccount(a.id, { name: a.name, type: a.type }, false), 'Account restored.')} />}
+          onRestore={a => attempt(() => data.updateAccount(a.id, { name: a.name, type: a.type, accountNumber: a.accountNumber }, false), 'Account restored.')} />}
         {page === 'Savings Funds' && <SavingsPage goals={savings.goals} loading={!savings.ready} hidden={hidden} accounts={data.activeAccounts}
           onSave={(id, input) => attempt(() => id ? savings.update(id, input) : savings.create(input), id ? 'Savings fund saved.' : 'Savings fund created.')}
           onContribute={async (goal, amount, accountId) => {

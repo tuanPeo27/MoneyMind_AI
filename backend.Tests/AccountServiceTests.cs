@@ -11,6 +11,42 @@ public class AccountServiceTests : DbTestBase
 
     public AccountServiceTests() => _sut = new AccountService(Db);
 
+    // ---- Account number ----
+    [Theory]
+    [InlineData("1903 4567-89", "1903456789")]
+    [InlineData("  0901.234.567 ", "0901234567")]
+    [InlineData("   ", null)]
+    public async Task Create_NormalizesAccountNumber(string input, string? expected)
+    {
+        var result = await _sut.CreateAsync(UserId,
+            new CreateAccountRequest("Bank", AccountType.Bank, 0m, AccountNumber: input));
+        Assert.Equal(expected, result.AccountNumber);
+    }
+    [Fact]
+    public async Task Create_CashHasNoAccountNumber()
+    {
+        var result = await _sut.CreateAsync(UserId,
+            new CreateAccountRequest("Cash", AccountType.Cash, 0m, AccountNumber: "123456789"));
+        Assert.Null(result.AccountNumber);
+    }
+    [Theory]
+    [InlineData("123")]
+    [InlineData("12345678901234567890123456789012")]
+    [InlineData("1234-56_78")]
+    public async Task Create_RejectsInvalidAccountNumber(string input) =>
+        await Assert.ThrowsAsync<BadRequestException>(() => _sut.CreateAsync(UserId,
+            new CreateAccountRequest("Bank", AccountType.Bank, 0m, AccountNumber: input)));
+    [Fact]
+    public async Task Update_ChangesAndClearsAccountNumber()
+    {
+        var created = await _sut.CreateAsync(UserId,
+            new CreateAccountRequest("Bank", AccountType.Bank, 0m, AccountNumber: "111111"));
+        var changed = await _sut.UpdateAsync(UserId, created.Id,
+            new UpdateAccountRequest("Bank", AccountType.Bank, false, "222 222"));
+        Assert.Equal("222222", changed.AccountNumber);
+        var cleared = await _sut.UpdateAsync(UserId, created.Id, new UpdateAccountRequest("Bank", AccountType.Bank, false));
+        Assert.Null(cleared.AccountNumber);
+    }
     // ---- Create ----
 
     [Fact]

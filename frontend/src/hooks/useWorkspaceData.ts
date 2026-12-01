@@ -35,8 +35,8 @@ const monthRange = () => {
 const invalid = (message: string) => new ApiError(message, 400);
 
 /** An account (wallet, bank account, e-wallet) with its balance computed from the loaded transactions. */
-export type WalletAccount = { id: string; name: string; type: AccountType; initialBalance: number; balance: number; isArchived: boolean; createdAt: string; transactions: number };
-export type AccountInput = { name: string; type: AccountType; initialBalance: number };
+export type WalletAccount = { id: string; name: string; type: AccountType; initialBalance: number; balance: number; isArchived: boolean; createdAt: string; transactions: number; accountNumber: string };
+export type AccountInput = { name: string; type: AccountType; initialBalance: number; accountNumber?: string };
 
 // Two loads can overlap (StrictMode runs effects twice in dev, a quick reload) and both see zero accounts. The
 // backend's unique-name check is not atomic, so both creates could succeed: share one request per user instead.
@@ -115,7 +115,7 @@ export function useWorkspaceData(userId: string | undefined) {
     return accounts.map(a => ({
       id: a.id, name: a.name, type: a.accountType, initialBalance: a.initialBalance,
       // Money moved into savings funds leaves the account (no expense transaction is recorded for it).
-      balance: a.initialBalance + (net.get(a.id) ?? 0) - (a.contributed ?? 0), isArchived: a.isArchived, createdAt: a.createdAt, transactions: count.get(a.id) ?? 0,
+      balance: a.initialBalance + (net.get(a.id) ?? 0) - (a.contributed ?? 0), isArchived: a.isArchived, createdAt: a.createdAt, transactions: count.get(a.id) ?? 0, accountNumber: a.accountNumber ?? '',
     }));
   }, [accounts, rows]);
   const activeAccounts = useMemo(() => walletAccounts.filter(a => !a.isArchived), [walletAccounts]);
@@ -177,13 +177,13 @@ export function useWorkspaceData(userId: string | undefined) {
   }, [categoryList]);
 
   const createAccount = useCallback(async (input: AccountInput) => {
-    const saved = await accountsApi.createAccount({ name: input.name.trim(), accountType: input.type, initialBalance: input.initialBalance });
+    const saved = await accountsApi.createAccount({ name: input.name.trim(), accountType: input.type, initialBalance: input.initialBalance, accountNumber: input.accountNumber || undefined });
     setAccounts(old => [...old, saved]);
   }, []);
-  /** Name and type only: the backend does not allow changing the starting balance after creation. */
-  const updateAccount = useCallback(async (id: string, input: Pick<AccountInput, 'name' | 'type'>, isArchived = false) => {
+  /** Name, type and number only: the backend does not allow changing the starting balance after creation. */
+  const updateAccount = useCallback(async (id: string, input: Pick<AccountInput, 'name' | 'type' | 'accountNumber'>, isArchived = false) => {
     const old = accounts.find(a => a.id === id);
-    const saved = await accountsApi.updateAccount(id, { name: input.name.trim(), accountType: input.type, isArchived });
+    const saved = await accountsApi.updateAccount(id, { name: input.name.trim(), accountType: input.type, isArchived, accountNumber: input.accountNumber || undefined });
     setAccounts(list => list.map(a => a.id === id ? saved : a));
     if (old && old.name !== saved.name) setRows(list => list.map(r => r.accountId === id ? { ...r, account: saved.name } : r));
   }, [accounts]);
