@@ -1,3 +1,5 @@
+**Ngôn ngữ / Language:** Tiếng Việt · [English](./README.en.md)
+
 <div align="center">
 
 # ✦ MoneyMind AI
