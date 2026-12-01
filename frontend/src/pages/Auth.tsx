@@ -118,11 +118,9 @@ function GoogleSignIn({ navigate, context, onError }: { navigate: Navigate; cont
   const errorText = useErrorText();
   const [busy, setBusy] = useState(false);
   if (!googleSignInEnabled) return null;
-  const root = document.documentElement.dataset.theme;
-  const theme = root === 'dark' || (!root && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
   return <div className={busy ? 'pointer-events-none opacity-60' : ''} aria-busy={busy}>
     <div className="my-5 flex items-center gap-3 text-xs text-muted"><span className="h-px flex-1 bg-line" />{t('or')}<span className="h-px flex-1 bg-line" /></div>
-    <GoogleButton context={context} theme={theme} locale={language === 'vi' ? 'vi' : 'en'} onCredential={async idToken => {
+    <GoogleButton context={context} locale={language === 'vi' ? 'vi' : 'en'} onCredential={async idToken => {
       setBusy(true); onError('');
       try { const session = await loginWithGoogle(idToken); navigate(session.user.roles.includes('Admin') ? '/admin' : '/', true); }
       catch (error) { onError(errorText(error)); setBusy(false); }

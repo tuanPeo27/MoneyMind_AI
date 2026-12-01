@@ -30,8 +30,8 @@ export const googleSignInEnabled = Boolean(CLIENT_ID);
  * The official "Sign in with Google" button. Google hands back an ID token (JWT) that the backend verifies at
  * POST /api/auth/google. Renders nothing when VITE_GOOGLE_CLIENT_ID is not set.
  */
-export function GoogleButton({ onCredential, context = 'signin', theme, locale }: {
-  onCredential: (idToken: string) => void; context?: 'signin' | 'signup'; theme: 'light' | 'dark'; locale: string;
+export function GoogleButton({ onCredential, context = 'signin', locale }: {
+  onCredential: (idToken: string) => void; context?: 'signin' | 'signup'; locale: string;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const callback = useRef(onCredential);
@@ -57,16 +57,16 @@ export function GoogleButton({ onCredential, context = 'signin', theme, locale }
       google.accounts.id.initialize({ client_id: CLIENT_ID, callback: r => callback.current(r.credential), ux_mode: 'popup', context });
       el.replaceChildren();
       google.accounts.id.renderButton(el, {
-        type: 'standard', theme: theme === 'dark' ? 'filled_black' : 'outline', size: 'large', shape: 'pill',
+        type: 'standard', theme: 'outline', size: 'large', shape: 'pill', // 'outline' in both themes: the filled themes put the logo flush against the edge
         text: context === 'signup' ? 'signup_with' : 'continue_with', logo_alignment: 'center', width, locale,
       });
     }).catch(() => { if (!cancelled) setFailed(true); });
     return () => { cancelled = true; };
-  }, [width, theme, locale, context]);
+  }, [width, locale, context]);
 
   if (!CLIENT_ID) return null;
   return <div>
-    <div ref={host} className="flex min-h-11 w-full justify-center" />
+    <div ref={host} style={{ colorScheme: 'light' }} className="flex min-h-11 w-full justify-center" />
     {failed && <p role="alert" className="mt-2 text-center text-xs text-negative">Could not load Google sign-in. Check your connection or ad blocker.</p>}
   </div>;
 }
