@@ -1,3 +1,5 @@
+**Ngôn ngữ / Language:** Tiếng Việt · [English](./CLOUD.en.md)
+
 # Deploy lên Render + Vercel + Azure SQL + Cloud Run
 
 Branch: `deploy` (Render và Vercel theo dõi branch này). Sơ đồ:

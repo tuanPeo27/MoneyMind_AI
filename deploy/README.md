@@ -1,3 +1,5 @@
+**Ngôn ngữ / Language:** Tiếng Việt · [English](./README.en.md)
+
 # Triển khai (CD)
 
 Luồng: push vào `main` → CI xanh → workflow `Deploy` build 4 image, đẩy lên GHCR (`ghcr.io/<owner>/moneymind-*`)

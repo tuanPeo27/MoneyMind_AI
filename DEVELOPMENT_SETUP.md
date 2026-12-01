@@ -1,3 +1,5 @@
+**Ngôn ngữ / Language:** Tiếng Việt · [English](./DEVELOPMENT_SETUP.en.md)
+
 # 🛠️ MoneyMind AI - Development Setup
 
 Tài liệu này hướng dẫn thiết lập môi trường phát triển và chạy hệ thống

@@ -1,3 +1,5 @@
+**Ngôn ngữ / Language:** Tiếng Việt · [English](./TROUBLESHOOTING.en.md)
+
 # 🩺 MoneyMind AI: Tìm và sửa lỗi
 
 Tài liệu cho dev: lỗi thường gặp, cách xác định lỗi ở phần nào, và cách sửa. Mọi mục ở đây đều là lỗi đã gặp thật
