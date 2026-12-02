@@ -1,0 +1,11 @@
+{
+  "appId": "com.moneymind.app",
+  "appName": "MoneyMind AI",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
