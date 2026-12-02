@@ -163,6 +163,22 @@ describe('SettingsPage other sections', () => {
     }
   });
 
+  it('links to the latest Android and Windows app downloads', () => {
+    setup();
+    expect(screen.getByRole('heading', { level: 2, name: 'Get the app' })).toBeInTheDocument();
+    const base = 'https://github.com/tuanPeo27/MoneyMind_AI/releases/latest/download/';
+    expect(screen.getByRole('link', { name: /Download for Android/ })).toHaveAttribute('href', `${base}MoneyMind-AI.apk`);
+    expect(screen.getByRole('link', { name: /Download for Windows/ })).toHaveAttribute('href', `${base}MoneyMind-AI-Setup.exe`);
+  });
+
+  it('hides the app downloads inside the native apps', () => {
+    vi.stubEnv('VITE_NATIVE', '1');
+    try {
+      setup();
+      expect(screen.queryByRole('heading', { name: 'Get the app' })).not.toBeInTheDocument();
+    } finally { vi.unstubAllEnvs(); }
+  });
+
   it('can be shown in Vietnamese', () => {
     renderApp(<SettingsPage profile={profile} onSave={() => undefined} onExport={() => undefined} role="USER" theme="system" setTheme={() => undefined} />, { language: 'vi' });
     expect(screen.getByRole('radio', { name: 'Tiếng Việt' })).toBeChecked();
