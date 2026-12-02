@@ -240,6 +240,10 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+# Native app projects generated in CI (.github/workflows/app.yml)
+frontend/android/
+frontend/ios/
+frontend/assets/
 # ------------------------------------------
 # 20. Archify (generated diagrams)
 # ------------------------------------------

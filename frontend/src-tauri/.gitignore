@@ -1,0 +1,5 @@
+# Rust build output and icons generated in CI (`tauri icon ../public/logo.png`).
+/target/
+/gen/
+/icons/
+Cargo.lock

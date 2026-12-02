@@ -15,9 +15,24 @@ mục tiêu tiết kiệm và trợ lý AI thông minh bằng tiếng Việt.
 [![SQL Server](https://img.shields.io/badge/SQL%20Server-Database-CC2927?logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
 [![License](https://img.shields.io/badge/License-Academic-blueviolet)](#)
 
-[Bắt đầu nhanh](#-bắt-đầu-nhanh) · [Kiến trúc](#-kiến-trúc) · [Cài đặt](./DEVELOPMENT_SETUP.md) · [AI Service](./ai-service/README.md)
+[Dùng thử](#-dùng-thử) · [Bắt đầu nhanh](#-bắt-đầu-nhanh) · [Kiến trúc](#-kiến-trúc) · [Cài đặt](./DEVELOPMENT_SETUP.md) · [AI Service](./ai-service/README.md)
 
 </div>
+
+---
+
+## 📲 Dùng thử
+
+| Nền tảng | Link | Cách cài |
+|---|---|---|
+| 🌐 **Web** | **[WEB_URL](WEB_URL)** | Mở bằng trình duyệt. Trên Chrome/Edge có thể bấm **Cài đặt ứng dụng** để dùng như app (PWA). |
+| 🤖 **Android** | **[Tải MoneyMind-AI.apk](https://github.com/tuanPeo27/MoneyMind_AI/releases/latest/download/MoneyMind-AI.apk)** | Mở file đã tải, cho phép *Cài ứng dụng không rõ nguồn gốc*, rồi cài. |
+| 🪟 **Windows** | **[Tải MoneyMind-AI-Setup.exe](https://github.com/tuanPeo27/MoneyMind_AI/releases/latest/download/MoneyMind-AI-Setup.exe)** | Chạy file cài đặt. Nếu SmartScreen cảnh báo, chọn *More info* → *Run anyway*. |
+
+Tất cả phiên bản: [Releases](https://github.com/tuanPeo27/MoneyMind_AI/releases).
+
+> Máy chủ dùng gói miễn phí nên có thể đang "ngủ": lần mở đầu tiên mất khoảng 30–60 giây, các lần sau nhanh bình thường.
+> Bản Android/Windows đăng nhập bằng email; đăng nhập Google chỉ có trên bản web.
 
 ---
 

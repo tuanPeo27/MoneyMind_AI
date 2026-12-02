@@ -15,9 +15,24 @@ savings goals and a smart AI assistant that speaks Vietnamese.
 [![SQL Server](https://img.shields.io/badge/SQL%20Server-Database-CC2927?logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
 [![License](https://img.shields.io/badge/License-Academic-blueviolet)](#)
 
-[Quick start](#-quick-start) · [Architecture](#-architecture) · [Setup](./DEVELOPMENT_SETUP.en.md) · [AI Service](./ai-service/README.md)
+[Try it](#-try-it) · [Quick start](#-quick-start) · [Architecture](#-architecture) · [Setup](./DEVELOPMENT_SETUP.en.md) · [AI Service](./ai-service/README.md)
 
 </div>
+
+---
+
+## 📲 Try it
+
+| Platform | Link | How to install |
+|---|---|---|
+| 🌐 **Web** | **[WEB_URL](WEB_URL)** | Open it in a browser. In Chrome/Edge you can click **Install app** to use it like an app (PWA). |
+| 🤖 **Android** | **[Download MoneyMind-AI.apk](https://github.com/tuanPeo27/MoneyMind_AI/releases/latest/download/MoneyMind-AI.apk)** | Open the downloaded file, allow *Install unknown apps*, then install. |
+| 🪟 **Windows** | **[Download MoneyMind-AI-Setup.exe](https://github.com/tuanPeo27/MoneyMind_AI/releases/latest/download/MoneyMind-AI-Setup.exe)** | Run the installer. If SmartScreen warns you, choose *More info* → *Run anyway*. |
+
+All versions: [Releases](https://github.com/tuanPeo27/MoneyMind_AI/releases).
+
+> The server runs on a free plan and may be asleep: the first visit takes about 30–60 seconds, later ones are fast.
+> The Android/Windows apps sign in with email; Google sign-in is available on the web only.
 
 ---
 
