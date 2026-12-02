@@ -240,4 +240,8 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+# ------------------------------------------
+# 20. Archify (generated diagrams)
+# ------------------------------------------
+.archify/
 
