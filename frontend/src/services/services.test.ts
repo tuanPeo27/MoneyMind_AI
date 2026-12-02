@@ -190,6 +190,18 @@ describe('auth service', () => {
     expect(getSession()?.accessToken).toBe('new-access');
   });
 
+  it('sign-in calls allow for a sleeping server: 90 s instead of the 20 s default', async () => {
+    const calls = mockNetwork(() => ({ data: auth }));
+    await authApi.login('a@b.com', 'pw');
+    await authApi.register('An', 'a@b.com', 'Password1');
+    await authApi.loginWithGoogle('google-id-token');
+    await authApi.forgotPassword('a@b.com');
+    await authApi.resetPassword('tok', 'NewPassword1');
+    expect(calls.map(call => call.timeout)).toEqual([90_000, 90_000, 90_000, 90_000, 90_000]);
+    calls.length = 0;
+    await authApi.listSessions();
+    expect(calls[0].timeout).toBe(20_000);
+  });
   it('loginWithGoogle posts the ID token and stores the session', async () => {
     const calls = mockNetwork(() => ({ data: auth }));
     await authApi.loginWithGoogle('google-id-token');
