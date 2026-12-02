@@ -162,6 +162,9 @@ Nếu backend phải bỏ hết đề xuất, câu trả lời được thay b�
 - Gọi API qua `src/services/` (`http` axios + `getData`); kiểu trong `src/services/types.ts` khớp DTO backend.
   Streaming dùng `postStream` trong `client.ts` (axios không stream được trong trình duyệt). Giữ axios: đã cân nhắc
   đổi sang `fetch` (gói đầu nhẹ hơn ~22 KB gzip) nhưng chủ dự án chọn giữ thư viện.
+- **PWA (cài như app):** `public/manifest.webmanifest`, `public/sw.js`, icon `public/icon-*.png`; service worker chỉ
+  đăng ký ở bản build (`src/main.tsx`). `sw.js` **không bao giờ cache `/api` hay `/hubs`** (dữ liệu tài chính). Đổi
+  logo/icon thì tăng `VERSION` trong `sw.js`. Chỉ cài được qua HTTPS (hoặc `localhost`).
 - **i18n:** chuỗi trong code viết tiếng Anh `t('Save changes')`, bản dịch tiếng Việt trong `src/i18n/vi.ts`.
   **Khóa trùng trong `vi.ts` làm hỏng build (TS1117)**: tìm khóa trước khi thêm.
 - Sau khi một thao tác ngoài trang hiện tại đổi dữ liệu, phát `window` event `mm-finance-changed`
