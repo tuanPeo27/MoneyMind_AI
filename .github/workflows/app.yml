@@ -5,13 +5,17 @@ name: App (Android + Windows)
 #   https://github.com/<owner>/<repo>/releases/latest/download/MoneyMind-AI.apk
 #   https://github.com/<owner>/<repo>/releases/latest/download/MoneyMind-AI-Setup.exe
 #
-# Needs the repository variable APP_API_URL (Settings > Secrets and variables > Actions > Variables), the public
-# backend address with no /api and no trailing slash, e.g. https://moneymind-backend.onrender.com.
+# The apps call the public backend (default below). To point them elsewhere, set the repository variable APP_API_URL
+# (Settings > Secrets and variables > Actions > Variables): no /api and no trailing slash.
 # The backend must allow the app origins in CORS: https://localhost (Android) and http://tauri.localhost (Windows).
+#
+# Runs on a push to `deploy` that changes the frontend, on a pushed tag `app-v*` (that tag becomes the release),
+# or by hand (Actions > App > Run workflow).
 on:
   push:
     branches: [deploy]
     paths: ['frontend/**', '.github/workflows/app.yml']
+    tags: ['app-v*']
   workflow_dispatch:
 
 concurrency:
@@ -23,7 +27,7 @@ permissions:
 
 env:
   NODE_VERSION: 22
-  VITE_API_URL: ${{ vars.APP_API_URL }}
+  VITE_API_URL: ${{ vars.APP_API_URL || 'https://moneymind-backend-1joa.onrender.com' }}
   VITE_NATIVE: "1"
   # Google sign-in uses a browser popup that app web views block, so the button is hidden in the apps.
   VITE_GOOGLE_CLIENT_ID: ""
@@ -155,7 +159,9 @@ jobs:
 
       - name: Version
         id: v
-        run: echo "tag=app-v1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then tag="${{ github.ref_name }}"; else tag="app-v1.0.${{ github.run_number }}"; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - uses: softprops/action-gh-release@v2
         with:
@@ -169,7 +175,7 @@ jobs:
             - **Android:** tải `MoneyMind-AI.apk`, mở file và cho phép "Cài ứng dụng không rõ nguồn gốc".
             - **Windows:** tải `MoneyMind-AI-Setup.exe` và chạy. Nếu SmartScreen cảnh báo, chọn "More info" → "Run anyway".
 
-            Ứng dụng kết nối tới ${{ vars.APP_API_URL }}. Đăng nhập bằng email; đăng nhập Google chỉ có trên bản web.
+            Ứng dụng kết nối tới ${{ env.VITE_API_URL }}. Đăng nhập bằng email; đăng nhập Google chỉ có trên bản web.
           files: |
             MoneyMind-AI.apk
             MoneyMind-AI-Setup.exe

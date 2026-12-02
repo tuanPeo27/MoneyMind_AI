@@ -166,8 +166,9 @@ Nếu backend phải bỏ hết đề xuất, câu trả lời được thay b�
   đăng ký ở bản build (`src/main.tsx`). `sw.js` **không bao giờ cache `/api` hay `/hubs`** (dữ liệu tài chính). Đổi
   logo/icon thì tăng `VERSION` trong `sw.js`. Chỉ cài được qua HTTPS (hoặc `localhost`).
 - **App Android/Windows:** cùng bản build web, đóng gói bằng Capacitor (`capacitor.config.json`) và Tauri
-  (`src-tauri/`) trong `.github/workflows/app.yml` (chạy khi push `deploy` hoặc bấm tay), phát hành lên GitHub Releases
-  (`MoneyMind-AI.apk`, `MoneyMind-AI-Setup.exe`). Cần biến repo `APP_API_URL`; build với `VITE_NATIVE=1` (không service
+  (`src-tauri/`) trong `.github/workflows/app.yml` (chạy khi push `deploy`, push tag `app-v*` hoặc bấm tay), phát hành lên GitHub Releases
+  (`MoneyMind-AI.apk`, `MoneyMind-AI-Setup.exe`). App gọi backend `https://moneymind-backend-1joa.onrender.com`
+  (đổi bằng biến repo `APP_API_URL`); build với `VITE_NATIVE=1` (không service
   worker) và không có nút Google. CORS backend phải có `https://localhost` (Android) và `http://tauri.localhost` (Windows).
   Thư mục `android/` và icon được tạo trong CI, không commit.
 - **i18n:** chuỗi trong code viết tiếng Anh `t('Save changes')`, bản dịch tiếng Việt trong `src/i18n/vi.ts`.
