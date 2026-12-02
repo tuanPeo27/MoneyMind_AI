@@ -906,5 +906,11 @@ export const vi: Record<string, string> = {
   'Confirm and create': 'Xác nhận tạo',
   'All of them are created together. If one cannot be created, none is saved.': 'Tất cả được tạo cùng lúc. Nếu một ngân sách không tạo được thì không ngân sách nào được lưu.',
   'Save': 'Lưu',
+  'Get the app': 'Tải ứng dụng',
+  'Install MoneyMind on your phone or computer. Sign in with the same account to see the same data.': 'Cài MoneyMind trên điện thoại hoặc máy tính. Đăng nhập cùng tài khoản để xem cùng dữ liệu.',
+  'Download for {platform}': 'Tải cho {platform}',
+  'APK file for Android phones': 'Tệp APK cho điện thoại Android',
+  'Installer for Windows 10 and 11': 'Bộ cài cho Windows 10 và 11',
+  'Android may ask you to allow installing apps from this source. Windows may show a SmartScreen warning: choose "More info", then "Run anyway".': 'Android có thể hỏi cho phép cài ứng dụng từ nguồn này. Windows có thể hiện cảnh báo SmartScreen: chọn "More info" rồi "Run anyway".',
   'Already budgeted for this period, left out: {names}.': 'Đã có ngân sách trong kỳ nên không đưa vào: {names}.',
 };

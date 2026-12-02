@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, Clock3, Download, Languages } from 'lucide-react';
+import { Check, Clock3, Download, Languages, Monitor, Smartphone } from 'lucide-react';
 import { Button, Card, Field, SectionHead } from '../components/ui';
 import { type Profile } from '../components/layout/UserLayout';
 import { type DemoRole } from '../routing';
@@ -20,6 +20,29 @@ const timeZoneOptions = [
   ['America/Los_Angeles', 'Los Angeles'],
   ['UTC', 'UTC'],
 ] as const;
+
+// Built and published by .github/workflows/app.yml; "latest/download" always points at the newest release.
+const RELEASES = 'https://github.com/tuanPeo27/MoneyMind_AI/releases/latest/download';
+const appDownloads = [
+  { platform: 'Android', href: `${RELEASES}/MoneyMind-AI.apk`, description: 'APK file for Android phones', icon: Smartphone },
+  { platform: 'Windows', href: `${RELEASES}/MoneyMind-AI-Setup.exe`, description: 'Installer for Windows 10 and 11', icon: Monitor },
+] as const;
+
+function AppDownloads() {
+  const { t } = useLanguage();
+  return <Card className="p-6">
+    <SectionHead title={t('Get the app')} subtitle={t('Install MoneyMind on your phone or computer. Sign in with the same account to see the same data.')} action={<Download aria-hidden="true" className="size-4 text-brand" />} />
+    <div className="grid gap-2 sm:grid-cols-2">
+      {appDownloads.map(({ platform, href, description, icon: Icon }) => <a key={platform} href={href} download rel="noopener"
+        className="flex min-h-[72px] items-center gap-3 rounded-lg border border-line bg-base/55 p-3.5 transition-colors hover:border-brand/50 hover:bg-brand/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+        <Icon aria-hidden="true" className="size-5 shrink-0 text-brand" />
+        <span className="flex-1"><span className="block font-medium">{t('Download for {platform}', { platform })}</span><span className="mt-1 block text-xs leading-5 text-muted">{t(description)}</span></span>
+        <Download aria-hidden="true" className="size-4 shrink-0 text-muted" />
+      </a>)}
+    </div>
+    <p className="mt-3 text-xs leading-5 text-muted">{t('Android may ask you to allow installing apps from this source. Windows may show a SmartScreen warning: choose "More info", then "Run anyway".')}</p>
+  </Card>;
+}
 
 export default function SettingsPage({ profile, onSave, onExport, role, theme, setTheme }: {
   profile: Profile; onSave: (p: Profile) => void; onExport: () => void;
@@ -99,6 +122,8 @@ export default function SettingsPage({ profile, onSave, onExport, role, theme, s
       </Card>
       <div className="flex justify-end"><Button type="submit">{t("Save changes")}</Button></div>
     </form>
+    {/* The Android/Windows builds are the app already, so only the web shows the download links. */}
+    {!import.meta.env.VITE_NATIVE && <AppDownloads />}
     <AccountSecurity role={role} />
     <Card className="p-6"><SectionHead title={t("Your data belongs to you")} subtitle={t("Stored in your MoneyMind account. No bank or AI provider is connected.")} /><div className="flex flex-wrap items-center justify-between gap-4"><p className="max-w-lg text-sm leading-6 text-muted">{t("Export your transactions at any time. Clearing browser storage removes your preferences and AI conversations.")}</p><Button secondary onClick={onExport}><Download className="h-4 w-4" />{t("Export transactions")}</Button></div></Card>
   </div>;
