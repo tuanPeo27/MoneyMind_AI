@@ -25,7 +25,7 @@ savings goals and a smart AI assistant that speaks Vietnamese.
 
 | Platform | Link | How to install |
 |---|---|---|
-| 🌐 **Web** | **[WEB_URL](WEB_URL)** | Open it in a browser. In Chrome/Edge you can click **Install app** to use it like an app (PWA). |
+| 🌐 **Web** | **[money-mind-manager.vercel.app](https://money-mind-manager.vercel.app)** | Open it in a browser. In Chrome/Edge you can click **Install app** to use it like an app (PWA). |
 | 🤖 **Android** | **[Download MoneyMind-AI.apk](https://github.com/tuanPeo27/MoneyMind_AI/releases/latest/download/MoneyMind-AI.apk)** | Open the downloaded file, allow *Install unknown apps*, then install. |
 | 🪟 **Windows** | **[Download MoneyMind-AI-Setup.exe](https://github.com/tuanPeo27/MoneyMind_AI/releases/latest/download/MoneyMind-AI-Setup.exe)** | Run the installer. If SmartScreen warns you, choose *More info* → *Run anyway*. |
 

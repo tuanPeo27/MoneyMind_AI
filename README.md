@@ -25,7 +25,7 @@ mục tiêu tiết kiệm và trợ lý AI thông minh bằng tiếng Việt.
 
 | Nền tảng | Link | Cách cài |
 |---|---|---|
-| 🌐 **Web** | **[WEB_URL](WEB_URL)** | Mở bằng trình duyệt. Trên Chrome/Edge có thể bấm **Cài đặt ứng dụng** để dùng như app (PWA). |
+| 🌐 **Web** | **[money-mind-manager.vercel.app](https://money-mind-manager.vercel.app)** | Mở bằng trình duyệt. Trên Chrome/Edge có thể bấm **Cài đặt ứng dụng** để dùng như app (PWA). |
 | 🤖 **Android** | **[Tải MoneyMind-AI.apk](https://github.com/tuanPeo27/MoneyMind_AI/releases/latest/download/MoneyMind-AI.apk)** | Mở file đã tải, cho phép *Cài ứng dụng không rõ nguồn gốc*, rồi cài. |
 | 🪟 **Windows** | **[Tải MoneyMind-AI-Setup.exe](https://github.com/tuanPeo27/MoneyMind_AI/releases/latest/download/MoneyMind-AI-Setup.exe)** | Chạy file cài đặt. Nếu SmartScreen cảnh báo, chọn *More info* → *Run anyway*. |
 
